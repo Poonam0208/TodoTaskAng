@@ -1,0 +1,42 @@
+
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+           <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3>ToDo</h3>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                     <input  #todoControl
+                     type="text" class="form-control">
+                </div>
+                <button (click)="onTodoAdd(todoControl)"
+                 class="btn btn-outline-primary btn-block">Add Todo</button>
+            </div>
+           </div>
+        </div>
+        <div class="col-md-8">
+            <ul class="list-group" *ngIf=" todosArr.length > 0; else noTodo">
+                <li *ngFor="let todo of todosArr "
+                 class="list-group-item d-flex justify-content-between">
+                    <strong>
+                        {{todo.todoItem}}
+                    </strong>
+
+                    <div>
+                        <button class=" mr-2 btn btn-outline-primary btn-sm">Edit</button>
+                        <button class="btn btn-outline-danger btn-sm">Delete</button>
+                    </div>
+                </li>
+            </ul>
+           <ng-template #noTodo>
+                 <p class="alert alert-info">
+                     No todo item added yet !!!
+                 </p>
+           </ng-template>
+           
+        </div>
+    </div>
+</div>
