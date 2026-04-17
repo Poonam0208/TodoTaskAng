@@ -1,0 +1,45 @@
+
+<hr>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4 mb-4 mb-md-0">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3>Books</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="bookName">Books Name</label>
+                        <input #BooksControl type="text" class="form-control">
+                    </div>
+                    <button *ngIf="!isInEditMode"
+                    (click)="onAddBook()"
+                     class="btn btn-outline-primary btn-block">Add Book</button>
+                     <button *ngIf="isInEditMode"
+                     (click)="onUpdateBook()"
+                     class="btn btn-outline-primary btn-block">Uppdate Book</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <ul class="list-group" *ngIf="booksArr.length > 0; else noBook">
+                <li *ngFor="let book of booksArr; trackBy : trackByFun"
+                class="list-group-item d-flex justify-content-between">
+                    <strong>
+                        {{book.bookName}}
+                    </strong>
+                <div>
+                    <button (click)="onEdit(book)"
+                     class=" mr-2 btn btn-outline-primary btn-sm">Edit</button>
+                     <button  (click)="onRemove(book.id)"
+                     class="btn btn-outline-danger btn-sm">Remove</button>
+                </div>
+                </li>
+            </ul>
+            <ng-template #noBook>
+                   <p class="alert alert-info">No Books Added Yet !!!</p>
+            </ng-template>
+        </div>
+    </div>
+</div>

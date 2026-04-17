@@ -1,6 +1,6 @@
 
 
-export interface Idoto{
+export interface Itodo{
      todoItem: string;
     todoId: string;
 }

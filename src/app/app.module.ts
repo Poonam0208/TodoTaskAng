@@ -3,13 +3,15 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
 import { TodoComponent } from './shared/component/Todo/Todo.component';
-import { TaskComponent } from './shared/component/Task/Task.component';
+import { BooksComponent } from './shared/component/Books/Books.component';
+
 
 @NgModule({
   declarations: [
     AppComponent,
     TodoComponent,
-    TaskComponent
+    BooksComponent,
+    
   ],
   imports: [
     BrowserModule
